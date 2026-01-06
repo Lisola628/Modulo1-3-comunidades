@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Diario de Clases - SPAN 2156 Spring 2026</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f5f5; color: #333; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        
+        header { background: linear-gradient(135deg, #461D7C, #6B2C91); color: white; padding: 40px 30px; border-radius: 12px; margin-bottom: 30px; }
+        header h1 { font-size: 2.2rem; margin-bottom: 10px; }
+        header p { opacity: 0.9; font-size: 1.1rem; }
+        
+        .unit-header { background: #8B4DB8; color: white; padding: 20px 25px; border-radius: 10px 10px 0 0; margin-top: 40px; }
+        .unit-header h2 { font-size: 1.5rem; }
+        .unit-header p { opacity: 0.85; font-size: 0.95rem; margin-top: 5px; }
+        
+        .week-container { background: white; border-radius: 0 0 10px 10px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .week-header { background: #461D7C; color: white; padding: 12px 20px; font-weight: bold; }
+        
+        .day-card { border-bottom: 1px solid #eee; padding: 25px; }
+        .day-card:last-child { border-bottom: none; }
+        .day-card.holiday { background: #FFF5F5; }
+        .day-card.vt-workshop { background: #E8F5E9; }
+        .day-card.exam { background: #FFF8E1; }
+        .day-card.presentation { background: #F3E5F5; }
+        
+        .day-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .day-date { font-weight: bold; color: #461D7C; font-size: 1.1rem; }
+        .day-type { font-size: 0.8rem; padding: 4px 12px; border-radius: 20px; background: #E0E0E0; }
+        .day-type.holiday { background: #FFCDD2; color: #C62828; }
+        .day-type.vt { background: #C8E6C9; color: #2E7D32; }
+        .day-type.exam { background: #FFE082; color: #F57F17; }
+        
+        .day-content { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 768px) { .day-content { grid-template-columns: 1fr; } }
+        
+        .section { background: #FAFAFA; border-radius: 8px; padding: 15px; border-left: 4px solid #461D7C; }
+        .section.question { border-left-color: #FFD700; background: #FFFBEB; }
+        .section.context { border-left-color: #6B2C91; }
+        .section.activities { border-left-color: #2E7D32; background: #F1F8E9; }
+        .section.homework { border-left-color: #1976D2; background: #E3F2FD; }
+        .section.grammar { border-left-color: #FF5722; background: #FBE9E7; }
+        
+        .section h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #666; margin-bottom: 10px; }
+        .section p, .section li { font-size: 0.95rem; }
+        .section ul { margin-left: 20px; }
+        .section li { margin-bottom: 5px; }
+        
+        .material-tag { display: inline-block; background: #461D7C; color: white; padding: 3px 10px; border-radius: 4px; font-size: 0.8rem; margin-right: 8px; margin-bottom: 5px; }
+        .material-tag.video { background: #D32F2F; }
+        .material-tag.lectura { background: #1976D2; }
+        .material-tag.h5p { background: #7B1FA2; }
+        
+        .presenter-badge { background: #4CAF50; color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; display: inline-block; margin-top: 10px; }
+        
+        .full-width { grid-column: 1 / -1; }
+        
+        .toc { background: white; padding: 25px; border-radius: 10px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .toc h3 { color: #461D7C; margin-bottom: 15px; }
+        .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+        .toc-item { padding: 10px 15px; background: #F5F5F5; border-radius: 6px; text-decoration: none; color: #333; transition: all 0.2s; }
+        .toc-item:hover { background: #461D7C; color: white; }
+        
+        .legend { display: flex; flex-wrap: wrap; gap: 15px; padding: 20px; background: white; border-radius: 10px; margin-bottom: 30px; }
+        .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+        .legend-dot { width: 20px; height: 20px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Plan Diario de Clases</h1>
+            <p>SPAN 2156 · Comunicación oral intermedia · Spring 2026</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Estructura: Pregunta clave → Contexto → Actividades → Tarea</p>
+        </header>
+
+        <div class="legend">
+            <div class="legend-item"><div class="legend-dot" style="background: #FFF5F5; border: 1px solid #FFCDD2;"></div> Feriado</div>
+            <div class="legend-item"><div class="legend-dot" style="background: #E8F5E9; border: 1px solid #C8E6C9;"></div> Taller V-T</div>
+            <div class="legend-item"><div class="legend-dot" style="background: #FFF8E1; border: 1px solid #FFE082;"></div> Examen/Entrega</div>
+            <div class="legend-item"><div class="legend-dot" style="background: #F3E5F5; border: 1px solid #CE93D8;"></div> Presentación estudiante</div>
+        </div>
+
+        <!-- UNIDAD 1 -->
+        <div class="unit-header">
+            <h2>Unidad 1: Comunidades de origen</h2>
+            <p>Historia vivida, memoria y entorno</p>
+        </div>
+        
+        <div class="week-container">
+            <div class="week-header">Semana 1 (Ene 12-16)</div>
+            
+            <!-- Día 1 -->
+            <div class="day-card">
+                <div class="day-header">
+                    <span class="day-date">Lunes 12 de enero</span>
+                    <span class="day-type">Introducción</span>
+                </div>
+                <div class="day-content">
+                    <div class="section question">
+                        <h4>🎯 Pregunta clave</h4>
+                        <p><strong>¿Qué es una comunidad de origen y cómo nos define?</strong></p>
+                    </div>
+                    <div class="section context">
+                        <h4>📖 Contexto</h4>
+                        <p>Presentación del curso, expectativas, syllabus. Introducción al concepto de "comunidades" como hilo conductor del semestre.</p>
+                    </div>
+                    <div class="section activities full-width">
+                        <h4>✏️ Actividades en clase (50 min)</h4>
+                        <ul>
+                            <li><strong>Bienvenida (5 min):</strong> Presentación de la instructora, normas del curso</li>
+                            <li><strong>Rompehielos (15 min):</strong> "Tres objetos que me representan" — cada estudiante describe brevemente su identidad</li>
+                            <li><strong>Mapa conceptual (15 min):</strong> En grupos, crear un mapa de "¿Qué es una comunidad?" en la pizarra</li>
+                            <li><strong>Discusión (10 min):</strong> ¿A qué comunidades perteneces? (familia, barrio, escuela, online, etc.)</li>
+                            <li><strong>Cierre (5 min):</strong> Presentar el video "¿Quién soy?" para la próxima clase</li>
+                        </ul>
+                    </div>
+                    <div class="section homework">
+                        <h4>🏠 Tarea</h4>
+                        <p>Ver el video "¿Quién soy?" (Moodle) y preparar 3 preguntas o reflexiones</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Día 2 -->
+            <div class="day-card">
+                <div class="day-header">
+                    <span class="day-date">Miércoles 14 de enero</span>
+                    <span class="day-type">Contenido</span>
+                </div>
+                <div class="day-content">
+                    <div class="section question">
+                        <h4>🎯 Pregunta clave</h4>
+                        <p><strong>¿Cómo usamos "ser" y "estar" para definir nuestra identidad?</strong></p>
+                    </div>
+                    <div class="section context">
+                        <h4>📖 Contexto</h4>
+                        <p><span class="material-tag video">Video</span> "¿Quién soy?" — exploración de identidad personal</p>
+                        <p style="margin-top: 10px;">Conexión: La diferencia entre lo que "somos" (características permanentes) y cómo "estamos" (estados temporales) refleja la complejidad de la identidad.</p>
+                    </div>
+                    <div class="section grammar">
+                        <h4>📝 Gramática en contexto</h4>
+                        <p><strong>ser/estar + comparaciones</strong></p>
+                        <ul>
+                            <li>Ser: origen, profesión, características permanentes</li>
+                            <li>Estar: ubicación, estados temporales, emociones</li>
+                            <li>Comparaciones: tan...como, más/menos...que</li>
+                        </ul>
+                    </div>
+                    <div class="section activities full-width">
+                        <h4>✏️ Actividades en clase (50 min)</h4>
+                        <ul>
+                            <li><strong>Revisión del video (10 min):</strong> Discusión de preguntas preparadas en casa</li>
+                            <li><strong>Mini-lección (10 min):</strong> Repaso ser/estar con ejemplos del video</li>
+                            <li><strong>Práctica en parejas (15 min):</strong> Entrevista "¿Quién eres?" usando ser/estar</li>
+                            <li><strong>Comparaciones (10 min):</strong> Comparar sus comunidades de origen sin jerarquizar</li>
+                            <li><strong>Cierre (5 min):</strong> Presentar H5P de Dulce para el viernes</li>
+                        </ul>
+                    </div>
+                    <div class="section homework">
+                        <h4>🏠 Tarea</h4>
+                        <p><span class="material-tag h5p">H5P</span> Actividades de Dulce (Moodle)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Día 3 -->
+            <div class="day-card presentation">
+                <div class="day-header">
+                    <span class="day-date">Viernes 16 de enero</span>
+                    <span class="day-type">Contenido + Modelo</span>
+                </div>
+                <div class="day-content">
+                    <div class="section question">
+                        <h4>🎯 Pregunta clave</h4>
+                        <p><strong>¿Cómo se transmite la memoria familiar de generación en generación?</strong></p>
+                    </div>
+                    <div class="section context">
+                        <h4>📖 Contexto</h4>
+                        <p><span class="material-tag video">Video</span> "Dulce" — la historia de una familia a través de la repostería</p>
+                        <p style="margin-top: 10px;">El imperfecto nos permite narrar contextos del pasado, describir cómo eran las cosas antes.</p>
+                    </div>
+                    <div class="section grammar">
+                        <h4>📝 Gramática en contexto</h4>
+                        <p><strong>Imperfecto</strong></p>
+                        <ul>
+                            <li>Descripciones del pasado: "Mi abuela hacía dulces..."</li>
+                            <li>Acciones habituales: "Siempre íbamos a su casa..."</li>
+                            <li>Contexto de eventos: "Era una época difícil..."</li>
+                        </ul>
+                    </div>
+                    <div class="section activities full-width">
+                        <h4>✏️ Actividades en clase (50 min)</h4>
+                        <ul>
+                            <li><strong>Discusión H5P (10 min):</strong> Revisar respuestas y aclarar dudas</li>
+                            <li><strong>Análisis del video (10 min):</strong> ¿Qué transmite la abuela? ¿Cómo se conecta el pasado con el presente?</li>
+                            <li><strong>🎤 PRESENTACIÓN MODELO (15 min):</strong> La instructora modela cómo hacer una presentación oral sobre un material del curso</li>
+                            <li><strong>Práctica imperfecto (10 min):</strong> "Cuando era niño/a, mi familia siempre..."</li>
+                            <li><strong>Cierre (5 min):</strong> Explicar formato de presentaciones individuales</li>
+                        </ul>
+                    </div>
+                    <div class="section homework">
+                        <h4>🏠 Tarea</h4>
+                        <p><span class="material-tag h5p">H5P</span> "De dónde vengo yo" + preparar reflexión</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="week-container">
+            <div class="week-header">Semana 2 (Ene 19-23)</div>
+            
+            <!-- Día 4 - FERIADO -->
+            <div class="day-card holiday">
+                <div class="day-header">
+                    <span class="day-date">Lunes 19 de enero</span>
+                    <span class="day-type holiday">🎉 MLK Day</span>
+                </div>
+                <div class="day-content">
+                    <div class="section full-width" style="background: #FFEBEE; border-left-color: #C62828;">
+                        <h4>No hay clase</h4>
+                        <p>Martin Luther King Jr. Day — Día feriado universitario</p>
+                        <p style="margin-top: 10px;"><em>Reflexión opcional: ¿Cómo se relaciona el legado de MLK con las comunidades que estamos estudiando?</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Día 5 -->
+            <div class="day-card presentation">
+                <div class="day-header">
+                    <span class="day-date">Miércoles 21 de enero</span>
+                    <span class="day-type">Contenido + Estudiante 1</span>
+                </div>
+                <div class="day-content">
+                    <div class="section question">
+                        <h4>🎯 Pregunta clave</h4>
+                        <p><strong>¿Qué historias de migración y raíces hay en nuestra música?</strong></p>
+                    </div>
+                    <div class="section context">
+                        <h4>📖 Contexto</h4>
+                        <p><span class="material-tag video">Video</span> "De dónde vengo yo" — ChocQuibTown y la identidad afrocolombiana</p>
+                        <p style="margin-top: 10px;">El pretérito narra eventos específicos y completos del pasado.</p>
+                    </div>
+                    <div class="section grammar">
+                        <h4>📝 Gramática en contexto</h4>
+                        <p><strong>Pretérito</strong></p>
+                        <ul>
+                            <li>Eventos puntuales: "Nací en...", "Mi familia llegó..."</li>
+                            <li>Acciones completadas: "Viví allí por 10 años"</li>
+                        </ul>
+                    </div>
+                    <div class="section activities full-width">
+                        <h4>✏️ Actividades en clase (50 min)</h4>
+                        <ul>
+                            <li><strong>🎤 Presentación Estudiante 1 (8-10 min)</strong></li>
+                            <li><strong>Análisis letra/video (15 min):</strong> Identificar referencias a origen, identidad, orgullo</li>
+                            <li><strong>Práctica pretérito (15 min):</strong> Narrar "Mi historia de origen" en 5 oraciones</li>
+                            <li><strong>Discusión (10 min):</strong> ¿Cómo la música preserva la memoria comunitaria?</li>
+                        </ul>
+                        <span class="presenter-badge">📢 Estudiante 1 presenta sobre "De dónde vengo yo"</span>
+                    </div>
+                    <div class="section homework">
+                        <h4>🏠 Tarea</h4>
+                        <p><span class="material-tag h5p">H5P</span> "Cacú, un cambio por la vida"</p>
+                        <p style="margin-top: 5px; font-size: 0.85rem; color: #666;">⚠️ Último día para drop sin W</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Día 6 -->
+            <div class="day-card presentation">
+                <div class="day-header">
+                    <span class="day-date">Viernes 23 de enero</span>
+                    <span class="day-type">Contenido + Estudiante 2</span>
+                </div>
+                <div class="day-content">
+                    <div class="section question">
+                        <h4>🎯 Pregunta clave</h4>
+                        <p><strong>¿Cómo puede una comunidad transformarse mientras mantiene su identidad?</strong></p>
+                    </div>
+                    <div class="section context">
+                        <h4>📖 Contexto</h4>
+                        <p><span class="material-tag video">Video</span> "Cacú, un cambio por la vida" — transformación comunitaria</p>
+                        <p style="margin-top: 10px;">Contraste pretérito/imperfecto: ¿cómo era antes? ¿qué cambió?</p>
+                    </div>
+                    <div class="section grammar">
+                        <h4>📝 Gramática en contexto</h4>
+                        <p><strong>Pretérito vs. Imperfecto</strong></p>
+                        <ul>
+                            <li>Imperfecto (contexto): "La comunidad vivía aislada..."</li>
+                            <li>Pretérito (cambio): "Un día, decidieron cambiar..."</li>
+                            <li>Combinación: "Mientras luchaban (imp), lograron (pret)..."</li>
+                        </ul>
+                    </div>
+                    <div class="section activities full-width">
+                        <h4>✏️ Actividades en clase (50 min)</h4>
+                        <ul>
+                            <li><strong>🎤 Presentación Estudiante 2 (8-10 min)</strong></li>
+                            <li><strong>Análisis del documental (15 min):</strong> Antes vs. después — ¿qué cambió?</li>
+                            <li><strong>Práctica combinada (15 min):</strong> Narrar un cambio en tu comunidad usando ambos tiempos</li>
+                            <li><strong>Reflexión escrita (10 min):</strong> ¿Qué ha permanecido y qué ha cambiado en tu comunidad de origen?</li>
+                        </ul>
+                        <span class="presenter-badge">📢 Estudiante 2 presenta sobre "Cacú"</span>
+                    </div>
+                    <div class="section homework">
+                        <h4>🏠 Tarea</h4>
+                        <p>Preparar para Unidad 2: Ver "Darío" + H5P vocabulario</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- UNIDAD 2 -->
+        <div class="unit-header">
+            <h2>Unidad 2: Comunidades culturales</h2>
+            <p>Tradición, ritual y cambio histórico</p>
+        </div>
+        
+        <div class="week-container">
+            <div class="week-header">Semana 3 (Ene 26-30)</div>
+            
+            <!-- Día 7 -->
+            <div class="day-card presentation">
+                <div class="day-header">
+                    <span class="day-date">Lunes 26 de enero</span>
+                    <span class="day-type">Contenido + Estudiante 3</span>
+                </div>
+                <div class="day-content">
+                    <div class="section question">
+                        <h4>🎯 Pregunta clave</h4>
+                        <p><strong>¿Qué nos dicen las tradiciones sobre el pasado social de una comunidad?</strong></p>
+                    </div>
+                    <div class="section context">
+                        <h4>📖 Contexto</h4>
+                        <p><span class="material-tag video">Video</span> "Darío" + Carnaval — tradiciones colombianas</p>
+                        <p style="margin-top: 10px;">El subjuntivo nos permite expresar opiniones, emociones y deseos sobre la cultura.</p>
+                    </div>
+                    <div class="section grammar">
+                        <h4>📝 Gramática en contexto</h4>
+                        <p><strong>Subjuntivo: opiniones y emociones</strong></p>
+                        <ul>
+                            <li>Es importante que las tradiciones se preserven...</li>
+                            <li>Me alegra que la comunidad celebre...</li>
+                            <li>Dudo que el carnaval pierda su significado...</li>
+                        </ul>
+                    </div>
+                    <div class="section activities full-width">
+                        <h4>✏️ Actividades en clase (50 min)</h4>
+                        <ul>
+                            <li><strong>🎤 Presentación Estudiante 3 (8-10 min)</strong></li>
+                            <li><strong>Análisis del video (15 min):</strong> ¿Qué elementos tradicionales aparecen? ¿Qué significan?</li>
+                            <li><strong>Mini-lección subjuntivo (10 min):</strong> Introducción con ejemplos del video</li>
+                            <li><strong>Práctica (10 min):</strong> Expresar opiniones sobre tradiciones usando subjuntivo</li>
+                            <li><strong>Cierre (5 min):</strong> Conexión con Mardi Gras (Louisiana)</li>
+                        </ul>
+                        <span class="presenter-badge">📢 Estudiante 3 presenta sobre "Darío"</span>
+                    </div>
+                    <div class="section homework">
+                        <h4>🏠 Tarea</h4>
+                        <p><span class="material-tag h5p">H5P</span> Vocabulario de tradiciones y celebraciones</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Día 8 -->
+            <div class="day-card">
+                <div class="day-header">
+                    <span class="day-date">Miércoles 28 de enero</span>
+                    <span class="day-type">Gramática</span>
+                </div>
+                <div class="day-content">
+                    <div class="section question">
+                        <h4>🎯 Pregunta clave</h4>
+                        <p><strong>¿Cómo expresamos nuestras opiniones sobre la cultura de manera respetuosa?</strong></p>
+                    </div>
+                    <div class="section context">
+                        <h4>📖 Contexto</h4>
+                        <p>Continuación de "Darío" — profundización en opiniones culturales</p>
+                        <p style="margin-top: 10px;">El subjuntivo permite expresar perspectivas sin imponer juicios.</p>
+                    </div>
+                    <div class="section grammar">
+                        <h4>📝 Gramática en contexto</h4>
+                        <p><strong>Subjuntivo: expresiones de opinión</strong></p>
+                        <ul>
+                            <li>Verbos: creer (neg), dudar, esperar, querer, recomendar</li>
+                            <li>Expresiones: es bueno/malo/importante que...</li>
+                            <li>Emociones: me alegra, me preocupa, me sorprende que...</li>
+                        </ul>
+                    </div>
+                    <div class="section activities full-width">
+                        <h4>✏️ Actividades en clase (50 min)</h4>
+                        <ul>
+                            <li><strong>Repaso H5P (10 min):</strong> Vocabulario de tradiciones</li>
+                            <li><strong>Práctica estructurada (15 min):</strong> Ejercicios de subjuntivo vs. indicativo</li>
+                            <li><strong>Debate respetuoso (15 min):</strong> "¿Deberían cambiar las tradiciones?" — usar subjuntivo</li>
+                            <li><strong>Escritura (10 min):</strong> Párrafo: "Es importante que mi comunidad..."</li>
+                        </ul>
+                    </div>
+                    <div class="section homework">
+                        <h4>🏠 Tarea</h4>
+                        <p><span class="material-tag h5p">H5P</span> "Street Food Latin America"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Día 9 -->
+            <div class="day-card presentation">
+                <div class="day-header">
+                    <span class="day-date">Viernes 30 de enero</span>
+                    <span class="day-type">Contenido + Estudiante 4</span>
+                </div>
+                <div class="day-content">
+                    <div class="section question">
+                        <h4>🎯 Pregunta clave</h4>
+                        <p><strong>¿Qué historias de trabajo y desigualdad aparecen en la comida?</strong></p>
+                    </div>
+                    <div class="section context">
+                        <h4>📖 Contexto</h4>
+                        <p><span class="material-tag video">Video</span> "Street Food: Latin America" — comida como archivo histórico</p>
+                        <p style="margin-top: 10px;">La comida cuenta historias de migración, trabajo, resistencia y creatividad.</p>
+                    </div>
+                    <div class="section activities full-width">
+                        <h4>✏️ Actividades en clase (50 min)</h4>
+                        <ul>
+                            <li><strong>🎤 Presentación Estudiante 4 (8-10 min)</strong></li>
+                            <li><strong>Análisis del episodio (15 min):</strong> ¿Qué historia cuenta cada plato? ¿Quién lo prepara?</li>
+                            <li><strong>Discusión en grupos (15 min):</strong> La comida como archivo de historia laboral y social</li>
+                            <li><strong>Actividad (10 min):</strong> "Un plato de mi comunidad y su historia"</li>
+                        </ul>
+                        <span class="presenter-badge">📢 Estudiante 4 presenta sobre "Street Food"</span>
+                        <p style="margin-top: 15px; padding: 10px; background: #E3F2FD; border-radius: 6px;">
+                            <strong>📌 Formar equipos para Podcast</strong> — Asignar parejas para el proyecto midterm
+                        </p>
+                    </div>
+                    <div class="section homework">
+                        <h4>🏠 Tarea</h4>
+                        <p><span class="material-tag h5p">H5P</span> Pronombres de objeto</p>
+                        <p style="margin-top: 5px;">Empezar a pensar en tema para Podcast</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="week-container">
+            <div class="week-header">Semana 4 (Feb 2-6)</div>
+            
+            <!-- Día 10 -->
+            <div class="day-card presentation">
+                <div class="day-header">
+                    <span class="day-date">Lunes 2 de febrero</span>
+                    <span class="day-type">Contenido + Estudiante 5</span>
+                </div>
+                <div class="day-content">
+                    <div class="section question">
+                        <h4>🎯 Pregunta clave</h4>
+                        <p><strong>¿Qué tensiones históricas existen entre consumo y justicia social?</strong></p>
+                    </div>
+                    <div class="section context">
+                        <h4>📖 Contexto</h4>
+                        <p>Café y comercio justo — historia del café en América Latina</p>
+                        <p style="margin-top: 10px;">Los pronombres de objeto nos permiten hablar de personas y cosas sin repetir.</p>
+                    </div>
+                    <div class="section grammar">
+                        <h4>📝 Gramática en contexto</h4>
+                        <p><strong>Pronombres de objeto directo e indirecto</strong></p>
+                        <ul>
+                            <li>OD: lo, la, los, las (¿Compras el café? — Sí, lo compro)</li>
+                            <li>OI: le, les (¿Le pagas bien al agricultor?)</li>
+                            <li>Combinados: Se lo venden a buen precio</li>
+                        </ul>
+                    </div>
+                    <div class="section activities full-width">
+                        <h4>✏️ Actividades en clase (50 min)</h4>
+                        <ul>
+                            <li><strong>🎤 Presentación Estudiante 5 (8-10 min)</strong></li>
+                            <li><strong>Mini-lección pronombres (15 min):</strong> Práctica con contexto del comercio</li>
+                            <li><strong>Discusión (15 min):</strong> Consumo ético — ¿Quién produce lo que consumimos?</li>
+                            <li><strong>Preparación V-T (10 min):</strong> Instalar Audacity antes del taller</li>
+                        </ul>
+                        <span class="presenter-badge">📢 Estudiante 5 presenta sobre café/comercio justo</span>
+                    </div>
+                    <div class="section homework">
+                        <h4>🏠 Tarea</h4>
+                        <p>⚠️ <strong>Instalar Audacity</strong> en su computadora para el taller V-T</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Día 11 - V-T WORKSHOP -->
+            <div class="day-card vt-workshop">
+                <div class="day-header">
+                    <span class="day-date">Miércoles 4 de febrero</span>
+                    <span class="day-type vt">🎧 V-T Workshop 1</span>
+                </div>
+                <div class="day-content">
+                    <div class="section question full-width">
+                        <h4>🎯 Objetivo del taller</h4>
+                        <p><strong>Aprender herramientas de producción de audio para el proyecto Podcast</strong></p>
+                    </div>
+                    <div class="section activities full-width" style="background: #E8F5E9;">
+                        <h4>🎧 TALLER V-T: Audio Production & Podcast (50 min)</h4>
+                        <ul>
+                            <li><strong>Introducción (5 min):</strong> ¿Qué es un podcast? Ejemplos en español</li>
+                            <li><strong>Demo Audacity (15 min):</strong> Interfaz, grabar, pausar, guardar</li>
+                            <li><strong>Práctica guiada (15 min):</strong> Cada estudiante graba 30 segundos de presentación</li>
+                            <li><strong>Edición básica (10 min):</strong> Cortar, copiar, ajustar volumen</li>
+                            <li><strong>Cierre (5 min):</strong> Recursos adicionales, rúbrica del podcast</li>
+                        </ul>
+                        <p style="margin-top: 15px; padding: 10px; background: white; border-radius: 6px;">
+                            <strong>Herramientas:</strong> Audacity (gratuito), micrófono de laptop/teléfono
+                        </p>
+                    </div>
+                    <div class="section homework">
+                        <h4>🏠 Tarea</h4>
+                        <p>Practicar grabación de 1 minuto en Audacity</p>
+                        <p>Leer: Ariel Dorfman + preparar H5P</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Día 12 -->
+            <div class="day-card presentation">
+                <div class="day-header">
+                    <span class="day-date">Viernes 6 de febrero</span>
+                    <span class="day-type">Lectura + Estudiante 6</span>
+                </div>
+                <div class="day-content">
+                    <div class="section question">
+                        <h4>🎯 Pregunta clave</h4>
+                        <p><strong>¿Cómo se negocia el cambio cultural frente a la tradición?</strong></p>
+                    </div>
+                    <div class="section context">
+                        <h4>📖 Contexto</h4>
+                        <p><span class="material-tag lectura">Lectura</span> Ariel Dorfman — cultura, poder e identidad</p>
+                        <p style="margin-top: 10px;">Dorfman explora las tensiones entre culturas locales y globales.</p>
+                    </div>
+                    <div class="section activities full-width">
+                        <h4>✏️ Actividades en clase (50 min)</h4>
+                        <ul>
+                            <li><strong>🎤 Presentación Estudiante 6 (8-10 min)</strong></li>
+                            <li><strong>Discusión de la lectura (15 min):</strong> Ideas principales, conexiones con los videos</li>
+                            <li><strong>Debate (15 min):</strong> ¿Globalización = pérdida de tradiciones?</li>
+                            <li><strong>Síntesis Unidad 2 (10 min):</strong> ¿Qué aprendimos sobre comunidades culturales?</li>
+                        </ul>
+                        <span class="presenter-badge">📢 Estudiante 6 presenta sobre Dorfman</span>
+                    </div>
+                    <div class="section homework">
+                        <h4>🏠 Tarea</h4>
+                        <p>Preparar tema definitivo del Podcast (entregar propuesta)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- UNIDAD 3 -->
+        <div class="unit-header">
+            <h2>Unidad 3: Comunidades de solidaridad</h2>
+            <p>Crisis, generaciones y acción colectiva</p>
+        </div>
+        
+        <div class="week-container">
+            <div class="week-header">Semana 5 (Feb 9-13)</div>
+            
+            <!-- Días 13-14 -->
+            <div class="day-card presentation">
+                <div class="day-header">
+                    <span class="day-date">Lunes 9 de febrero</span>
+                    <span class="day-type">Contenido + Estudiante 7</span>
+                </div>
+                <div class="day-content">
+                    <div class="section question">
+                        <h4>🎯 Pregunta clave</h4>
+                        <p><strong>¿Qué papel juegan las mujeres en la historia del activismo y la migración?</strong></p>
+                    </div>
+                    <div class="section context">
+                        <h4>📖 Contexto</h4>
+                        <p><span class="material-tag video">Video</span> "Nosotras, las centroamericanas" — testimonios de migración femenina</p>
+                        <p style="margin-top: 10px;">Por vs. para nos ayuda a expresar motivos, destinos y propósitos.</p>
+                    </div>
+                    <div class="section grammar">
+                        <h4>📝 Gramática en contexto</h4>
+                        <p><strong>Por vs. Para</strong></p>
+                        <ul>
+                            <li>Por: causa, motivo (Migran por la violencia)</li>
+                            <li>Para: destino, propósito (Luchan para un futuro mejor)</li>
+                        </ul>
+                    </div>
+                    <div class="section activities full-width">
+                        <h4>✏️ Actividades en clase (50 min)</h4>
+                        <ul>
+                            <li><strong>🎤 Presentación Estudiante 7 (8-10 min)</strong></li>
+                            <li><strong>Análisis documental (15 min):</strong> Testimonios — ¿por qué migran? ¿para qué?</li>
+                            <li><strong>Práctica por/para (15 min):</strong> Completar oraciones con contexto migratorio</li>
+                            <li><strong>Reflexión (10 min):</strong> Conexiones con Louisiana y migración local</li>
+                        </ul>
+                        <span class="presenter-badge">📢 Estudiante 7 presenta sobre "Nosotras, las centroamericanas"</span>
+                    </div>
+                    <div class="section homework">
+                        <h4>🏠 Tarea</h4>
+                        <p>Continuar viendo el documental + trabajar en guion del Podcast</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card presentation">
+                <div class="day-header">
+                    <span class="day-date">Miércoles 11 de febrero</span>
+                    <span class="day-type">Contenido + Estudiante 8</span>
+                </div>
+                <div class="day-content">
+                    <div class="section question">
+                        <h4>🎯 Pregunta clave</h4>
+                        <p><strong>¿Cómo la solidaridad transforma la experiencia histórica de la crisis?</strong></p>
+                    </div>
+                    <div class="section context">
+                        <h4>📖 Contexto</h4>
+                        <p><span class="material-tag video">Video</span> "Nosotras, las centroamericanas" (continuación)</p>
+                        <p style="margin-top: 10px;">El testimonio como forma de construir memoria histórica colectiva.</p>
+                    </div>
+                    <div class="section activities full-width">
+                        <h4>✏️ Actividades en clase (50 min)</h4>
+                        <ul>
+                            <li><strong>🎤 Presentación Estudiante 8 (8-10 min)</strong></li>
+                            <li><strong>Discusión profunda (20 min):</strong> ¿Cómo se construye la solidaridad? ¿Qué la hace posible?</li>
+                            <li><strong>Conexión Podcast (15 min):</strong> ¿Cómo pueden sus podcasts dar voz a experiencias colectivas?</li>
+                            <li><strong>Cierre (5 min):</strong> Preparar borrador del Podcast para viernes</li>
+                        </ul>
+                        <span class="presenter-badge">📢 Estudiante 8 presenta sobre "Nosotras, las centroamericanas"</span>
+                    </div>
+                    <div class="section homework">
+                        <h4>🏠 Tarea</h4>
+                        <p><strong>Borrador del Podcast</strong> — traer guion escrito y primeras grabaciones</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Día 15 - Borrador Podcast -->
+            <div class="day-card exam">
+                <div class="day-header">
+                    <span class="day-date">Viernes 13 de febrero</span>
+                    <span class="day-type">Taller Podcast</span>
+                </div>
+                <div class="day-content">
+                    <div class="section question full-width">
+                        <h4>🎯 Objetivo</h4>
+                        <p><strong>Revisar borradores del Podcast y recibir retroalimentación</strong></p>
+                    </div>
+                    <div class="section activities full-width">
+                        <h4>✏️ Taller de trabajo en parejas (50 min)</h4>
+                        <ul>
+                            <li><strong>Revisión de guiones (15 min):</strong> Intercambiar con otra pareja y dar feedback</li>
+                            <li><strong>Trabajo en parejas (25 min):</strong> Mejorar guion, practicar grabación</li>
+                            <li><strong>Consultas con instructora (10 min):</strong> Resolver dudas técnicas o de contenido</li>
+                        </ul>
+                        <p style="margin-top: 15px; padding: 10px; background: #FFF8E1; border-radius: 6px;">
+                            <strong>📌 ENTREGA:</strong> Borrador del Podcast (guion + grabación preliminar)
+                        </p>
+                    </div>
+                    <div class="section homework">
+                        <h4>🏠 Tarea</h4>
+                        <p>¡Descansar! Mardi Gras la próxima semana 🎭</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Continúa con más semanas... -->
+        <div class="week-container">
+            <div class="week-header">Semana 6 - Mardi Gras (Feb 16-20)</div>
+            
+            <div class="day-card holiday">
+                <div class="day-header">
+                    <span class="day-date">Lunes 16 y Martes 17 de febrero</span>
+                    <span class="day-type holiday">🎭 Mardi Gras</span>
+                </div>
+                <div class="day-content">
+                    <div class="section full-width" style="background: #FFEBEE; border-left-color: #C62828;">
+                        <h4>No hay clase</h4>
+                        <p>Mardi Gras Holiday — Las clases se reanudan el miércoles 18 a las 12:30pm</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="day-card presentation">
+                <div class="day-header">
+                    <span class="day-date">Viernes 20 de febrero</span>
+                    <span class="day-type">Contenido + Estudiante 9</span>
+                </div>
+                <div class="day-content">
+                    <div class="section question">
+                        <h4>🎯 Pregunta clave</h4>
+                        <p><strong>¿Cómo los jóvenes crean comunidad a través de prácticas culturales alternativas?</strong></p>
+                    </div>
+                    <div class="section context">
+                        <h4>📖 Contexto</h4>
+                        <p><span class="material-tag video">Video</span> "El skate en Cuba" — juventud, creatividad y resistencia</p>
+                        <p style="margin-top: 10px;">El futuro nos permite imaginar y planificar cambios.</p>
+                    </div>
+                    <div class="section grammar">
+                        <h4>📝 Gramática en contexto</h4>
+                        <p><strong>Futuro simple</strong></p>
+                        <ul>
+                            <li>Predicciones: La comunidad cambiará...</li>
+                            <li>Planes: Crearemos un espacio para...</li>
+                            <li>Promesas: Lucharemos por...</li>
+                        </ul>
+                    </div>
+                    <div class="section activities full-width">
+                        <h4>✏️ Actividades en clase (50 min)</h4>
+                        <ul>
+                            <li><strong>🎤 Presentación Estudiante 9 (8-10 min)</strong></li>
+                            <li><strong>Análisis (15 min):</strong> ¿Cómo el skate crea comunidad? ¿Qué obstáculos enfrentan?</li>
+                            <li><strong>Práctica futuro (15 min):</strong> "¿Cómo será tu comunidad en 10 años?"</li>
+                            <li><strong>Preparación Podcast (10 min):</strong> Últimos ajustes antes del examen</li>
+                        </ul>
+                        <span class="presenter-badge">📢 Estudiante 9 presenta sobre "El skate en Cuba"</span>
+                    </div>
+                    <div class="section homework">
+                        <h4>🏠 Tarea</h4>
+                        <p>⚠️ <strong>Finalizar Podcast</strong> — Entrega el 2 de marzo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Más información al final -->
+        <div style="background: white; padding: 30px; border-radius: 10px; margin-top: 40px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <h3 style="color: #461D7C; margin-bottom: 20px;">📋 Estructura típica de cada clase (50 minutos)</h3>
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr style="background: #F5F5F5;">
+                    <td style="padding: 12px; border: 1px solid #ddd; width: 120px;"><strong>0-5 min</strong></td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Bienvenida + Pregunta del día en la pizarra</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;"><strong>5-15 min</strong></td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Presentación de estudiante (cuando aplique) o revisión de tarea</td>
+                </tr>
+                <tr style="background: #F5F5F5;">
+                    <td style="padding: 12px; border: 1px solid #ddd;"><strong>15-30 min</strong></td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Contenido principal: video, lectura, gramática en contexto</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;"><strong>30-45 min</strong></td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Actividad práctica: parejas, grupos, escritura, discusión</td>
+                </tr>
+                <tr style="background: #F5F5F5;">
+                    <td style="padding: 12px; border: 1px solid #ddd;"><strong>45-50 min</strong></td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Cierre: síntesis, tarea, preview de la próxima clase</td>
+                </tr>
+            </table>
+        </div>
+
+        <div style="text-align: center; padding: 30px; color: #666; font-size: 0.9rem;">
+            <p>SPAN 2156 · Spring 2026 · Dr. Liliana Naranjo · Louisiana State University</p>
+            <p style="margin-top: 10px;">Este documento cubre las primeras 6 semanas. El plan completo continúa con las Unidades 4 y 5.</p>
+        </div>
+    </div>
+</body>
+</html>
